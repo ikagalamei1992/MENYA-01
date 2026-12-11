@@ -1,0 +1,10 @@
+
+.env
+.env.*
+!.env.example
+node_modules/
+*.log
+data/
+sessions/
+auth_info/
+.DS_Store
