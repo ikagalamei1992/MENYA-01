@@ -1,0 +1,33 @@
+{
+  "name": "menya",
+  "version": "1.0.0",
+  "description": "MENYA multi-user WhatsApp automation platform",
+  "main": "src/worker.js",
+  "scripts": {
+    "start": "npm run start:worker",
+    "start:web": "node src/web.js",
+    "start:worker": "node src/worker.js",
+    "db:migrate": "knex migrate:latest",
+    "check": "node --check src/web.js && node --check src/worker.js && node --check src/whatsapp/manager.js && node --check src/whatsapp/messages.js && node --check src/web/mpesa.js && node --check src/database/migrations/001_initial.js && node --check src/database/migrations/002_payment_verification.js && node --check src/database/migrations/003_status_events.js && node --check public/app.js && node --check knexfile.js && node --check src/database/migrations/004_group_settings.js"
+  },
+  "engines": {
+    "node": "20.x"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "6.7.18",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "joi": "^17.13.3",
+    "jsonwebtoken": "^9.0.2",
+    "knex": "^3.1.0",
+    "pino": "^9.6.0",
+    "qrcode": "^1.5.4",
+    "express-rate-limit": "^7.5.0"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^11.8.1",
+    "pg": "^8.13.1"
+  }
+}
